@@ -3,20 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Site na Vercel</title>
+  <title>Do Not Believe His Lies</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="container">
-    <h1>Site no ar! 🚀</h1>
-    <p>Este projeto está hospedado gratuitamente na Vercel.</p>
-    <button id="btn">Clique para testar</button>
+    <h1>LEVEL 01</h1>
+    <p>Olhe mais de perto. Nem tudo está visível.</p>
+    
+    <div>
+      <input type="text" id="resposta" placeholder="RESPOSTA" autocomplete="off">
+    </div>
+    
+    <button id="btn">ENVIAR</button>
     <p id="mensagem"></p>
   </main>
 
   <script>
     document.getElementById('btn').addEventListener('click', () => {
-      document.getElementById('mensagem').textContent = 'JavaScript funcionando perfeitamente!';
+      const valor = document.getElementById('resposta').value.trim().toLowerCase();
+      const msg = document.getElementById('mensagem');
+
+      if (valor === 'verdade') {
+        msg.style.color = '#ffffff';
+        msg.textContent = 'CORRETO.';
+      } else {
+        msg.style.color = '#555555';
+        msg.textContent = 'NÃO ACREDITE NAS MENTIRAS DELE.';
+      }
     });
   </script>
 </body>
