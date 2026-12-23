@@ -8,30 +8,8 @@
 </head>
 <body>
   <main class="container">
-    <h1>LEVEL 01</h1>
-    <p>Olhe mais de perto. Nem tudo está visível.</p>
-    
-    <div>
-      <input type="text" id="resposta" placeholder="RESPOSTA" autocomplete="off">
-    </div>
-    
-    <button id="btn">ENVIAR</button>
-    <p id="mensagem"></p>
+    <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
+    <p class="contador-arial">Este Enigma Foi Resolvido: 0 Vezes</p>
   </main>
-
-  <script>
-    document.getElementById('btn').addEventListener('click', () => {
-      const valor = document.getElementById('resposta').value.trim().toLowerCase();
-      const msg = document.getElementById('mensagem');
-
-      if (valor === 'verdade') {
-        msg.style.color = '#ffffff';
-        msg.textContent = 'CORRETO.';
-      } else {
-        msg.style.color = '#555555';
-        msg.textContent = 'NÃO ACREDITE NAS MENTIRAS DELE.';
-      }
-    });
-  </script>
 </body>
 </html>
