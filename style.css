@@ -19,27 +19,31 @@ body {
 .container {
   text-align: center;
   width: 100%;
-  max-width: 800px;
+  max-width: 850px;
 }
 
-.titulo-dnbhl {
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: clamp(2.4rem, 6vw, 4.2rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
+.logo-titulo {
+  display: block;
+  margin: 0 auto 0.45rem auto;
+  max-width: 580px;
+  width: 92%;
+  height: auto;
 }
 
 .subtitulo-dnbhl {
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: 1.15rem;
+  display: inline-block;
+  font-family: 'League Spartan', 'Century Gothic', sans-serif;
+  font-size: 1.05rem;
   font-weight: 300;
   color: #888888;
   text-decoration: underline;
   text-underline-offset: 4px;
   margin-bottom: 5.5rem;
+  transition: color 0.2s ease;
+}
+
+.subtitulo-dnbhl:hover {
+  color: #cccccc;
 }
 
 .bloco-contador {
@@ -48,21 +52,21 @@ body {
 }
 
 .texto-superior {
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-  margin-bottom: 1.1rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
 }
 
 .numero-gigante {
   font-size: 3.1rem;
   font-weight: 400;
   line-height: 1;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .texto-vezes {
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
   margin-bottom: 0.25rem;
 }
 
