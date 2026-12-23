@@ -1,3 +1,5 @@
+@import url('https://googleapis.com');
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,82 +8,32 @@
 
 body {
   background-color: #000000;
-  color: #e5e5e5;
-  font-family: "Courier New", Courier, monospace;
+  color: #ffffff;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
-  letter-spacing: 0.08em;
-  user-select: none;
 }
 
 .container {
-  background-color: transparent;
   text-align: center;
-  max-width: 520px;
   width: 100%;
+  max-width: 700px;
 }
 
-h1 {
-  font-size: 1.4rem;
-  font-weight: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  margin-bottom: 1.8rem;
+.titulo-dnbhl {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 400;
   color: #ffffff;
-}
-
-p {
-  color: #888888;
-  font-size: 0.9rem;
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-input {
-  background-color: #000000;
-  color: #ffffff;
-  border: none;
-  border-bottom: 1px solid #333333;
-  padding: 0.6rem 0.4rem;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.95rem;
-  letter-spacing: 0.15em;
-  text-align: center;
-  outline: none;
+  letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
-  width: 80%;
-  transition: border-color 0.3s;
 }
 
-input:focus {
-  border-bottom-color: #ffffff;
-}
-
-button {
-  background-color: transparent;
+.contador-arial {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: normal;
   color: #cccccc;
-  border: 1px solid #333333;
-  padding: 0.6rem 1.8rem;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-button:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-}
-
-#mensagem {
-  margin-top: 1.8rem;
-  margin-bottom: 0;
-  color: #666666;
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
 }
