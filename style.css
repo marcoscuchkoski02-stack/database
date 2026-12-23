@@ -28,7 +28,16 @@ body {
   font-weight: 400;
   color: #ffffff;
   letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.subtitulo-dnbhl {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: #cccccc;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.8rem;
 }
 
 .contador-arial {
