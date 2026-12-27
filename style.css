@@ -212,3 +212,69 @@ body {
   color: #ffffff;
   text-align: center;
 }
+
+/* POP-UP DE ERRO (ANDROID HOLO LIGHT) */
+.overlay-erro {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.dialogo-holo {
+  background-color: #f3f3f3;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 2px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.dialogo-titulo {
+  color: #33b5e5;
+  font-size: 1.25rem;
+  font-weight: 400;
+  padding: 18px 18px 14px 18px;
+}
+
+.dialogo-divisor {
+  height: 2px;
+  background-color: #33b5e5;
+  width: 100%;
+}
+
+.dialogo-corpo {
+  color: #111111;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  padding: 16px 18px 20px 18px;
+}
+
+.dialogo-rodape {
+  border-top: 1px solid #d6d6d6;
+}
+
+.dialogo-btn-ok {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  color: #111111;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.dialogo-btn-ok:hover,
+.dialogo-btn-ok:active {
+  background-color: #e2e2e2;
+}
