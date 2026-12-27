@@ -64,11 +64,46 @@
     <p class="texto-dev">EM DESENVOLVIMENTO</p>
   </section>
 
+  <!-- POP-UP DE CÓDIGO INCORRETO (ESTILO ANDROID CLÁSSICO) -->
+  <div id="overlay-erro" class="overlay-erro oculto">
+    <div class="dialogo-holo" role="alertdialog" aria-labelledby="erro-titulo" aria-describedby="erro-mensagem">
+      <div id="erro-titulo" class="dialogo-titulo">Incorrect Code</div>
+      <div class="dialogo-divisor"></div>
+      <div id="erro-mensagem" class="dialogo-corpo">
+        The Code You Entered Is Incorrect.<br>
+        Give up now!
+      </div>
+      <div class="dialogo-rodape">
+        <button id="btn-ok-erro" class="dialogo-btn-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const telaInicial = document.getElementById('tela-inicial');
     const telaFase1 = document.getElementById('tela-fase1');
     const telaFase2 = document.getElementById('tela-fase2');
     const telaDev = document.getElementById('tela-dev');
+
+    const overlayErro = document.getElementById('overlay-erro');
+    const btnOkErro = document.getElementById('btn-ok-erro');
+    let campoAtivo = null;
+
+    function mostrarErro(inputElement) {
+      campoAtivo = inputElement;
+      overlayErro.classList.remove('oculto');
+      btnOkErro.focus();
+    }
+
+    function fecharErro() {
+      overlayErro.classList.add('oculto');
+      if (campoAtivo) {
+        campoAtivo.value = '';
+        campoAtivo.focus();
+      }
+    }
+
+    btnOkErro.addEventListener('click', fecharErro);
 
     // Iniciar Demo -> Fase 1
     document.getElementById('btn-jogar-web').addEventListener('click', () => {
@@ -93,6 +128,8 @@
         if (valor === 'THE FIRST TIME') {
           telaFase1.classList.add('oculto');
           telaFase2.classList.remove('oculto');
+        } else {
+          mostrarErro(campoCodigo1);
         }
       }
     });
@@ -121,6 +158,8 @@
         if (valor === 'I SAW HIM THERE') {
           telaFase2.classList.add('oculto');
           telaDev.classList.remove('oculto');
+        } else {
+          mostrarErro(campoCodigo2);
         }
       }
     });
