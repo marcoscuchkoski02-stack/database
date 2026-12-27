@@ -32,18 +32,34 @@
     </div>
   </main>
 
-  <!-- TELA 2: ENTER CODE (FASE 1) -->
+  <!-- TELA 2: FASE 1 (ENTER CODE) -->
   <section id="tela-fase1" class="tela-jogo oculto">
     <div class="area-central">
-      <button id="btn-enter-code" class="botao-enter-code">Enter Code</button>
+      <button id="btn-enter-1" class="botao-enter-code">Enter Code</button>
       
-      <div id="caixa-input" class="caixa-input oculto">
-        <input type="text" id="campo-codigo" autocomplete="off" spellcheck="false">
+      <div id="caixa-input-1" class="caixa-input oculto">
+        <input type="text" id="campo-codigo-1" autocomplete="off" spellcheck="false">
       </div>
     </div>
   </section>
 
-  <!-- TELA 3: PRÓXIMA FASE -->
+  <!-- TELA 3: FASE 2 (MORSE - I SAW HIM THERE) -->
+  <section id="tela-fase2" class="tela-jogo oculto">
+    <div class="area-fase">
+      <p class="pista-morse">.. / ... .- .-- / .... .. -- / - .... . .-. .</p>
+
+      <div class="area-acao">
+        <button id="btn-enter-2" class="botao-enter-code">Go Back / Enter Code</button>
+        
+        <div id="caixa-input-2" class="caixa-input oculto">
+          <input type="text" id="campo-codigo-2" autocomplete="off" spellcheck="false">
+          <button id="btn-voltar-2" class="link-voltar">Go Back</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 4: PRÓXIMA FASE (EM DESENVOLVIMENTO) -->
   <section id="tela-dev" class="tela-jogo oculto">
     <p class="texto-dev">EM DESENVOLVIMENTO</p>
   </section>
@@ -51,29 +67,59 @@
   <script>
     const telaInicial = document.getElementById('tela-inicial');
     const telaFase1 = document.getElementById('tela-fase1');
+    const telaFase2 = document.getElementById('tela-fase2');
     const telaDev = document.getElementById('tela-dev');
 
-    const btnJogarWeb = document.getElementById('btn-jogar-web');
-    const btnEnterCode = document.getElementById('btn-enter-code');
-    const caixaInput = document.getElementById('caixa-input');
-    const campoCodigo = document.getElementById('campo-codigo');
-
-    btnJogarWeb.addEventListener('click', () => {
+    // Iniciar Demo -> Fase 1
+    document.getElementById('btn-jogar-web').addEventListener('click', () => {
       telaInicial.classList.add('oculto');
       telaFase1.classList.remove('oculto');
     });
 
-    btnEnterCode.addEventListener('click', () => {
-      btnEnterCode.classList.add('oculto');
-      caixaInput.classList.remove('oculto');
-      campoCodigo.focus();
+    // Lógica da Fase 1
+    const btnEnter1 = document.getElementById('btn-enter-1');
+    const caixaInput1 = document.getElementById('caixa-input-1');
+    const campoCodigo1 = document.getElementById('campo-codigo-1');
+
+    btnEnter1.addEventListener('click', () => {
+      btnEnter1.classList.add('oculto');
+      caixaInput1.classList.remove('oculto');
+      campoCodigo1.focus();
     });
 
-    campoCodigo.addEventListener('keydown', (e) => {
+    campoCodigo1.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        const valor = campoCodigo.value.trim().toUpperCase();
+        const valor = campoCodigo1.value.trim().toUpperCase();
         if (valor === 'THE FIRST TIME') {
           telaFase1.classList.add('oculto');
+          telaFase2.classList.remove('oculto');
+        }
+      }
+    });
+
+    // Lógica da Fase 2
+    const btnEnter2 = document.getElementById('btn-enter-2');
+    const caixaInput2 = document.getElementById('caixa-input-2');
+    const campoCodigo2 = document.getElementById('campo-codigo-2');
+    const btnVoltar2 = document.getElementById('btn-voltar-2');
+
+    btnEnter2.addEventListener('click', () => {
+      btnEnter2.classList.add('oculto');
+      caixaInput2.classList.remove('oculto');
+      campoCodigo2.focus();
+    });
+
+    btnVoltar2.addEventListener('click', () => {
+      caixaInput2.classList.add('oculto');
+      btnEnter2.classList.remove('oculto');
+      campoCodigo2.value = '';
+    });
+
+    campoCodigo2.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const valor = campoCodigo2.value.trim().toUpperCase();
+        if (valor === 'I SAW HIM THERE') {
+          telaFase2.classList.add('oculto');
           telaDev.classList.remove('oculto');
         }
       }
