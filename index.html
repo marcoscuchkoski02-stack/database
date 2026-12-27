@@ -69,18 +69,13 @@
       campoCodigo.focus();
     });
 
-    function verificarCodigo() {
-      const valor = campoCodigo.value.trim().toUpperCase();
-      if (valor === 'THE FIRST TIME') {
-        telaFase1.classList.add('oculto');
-        telaDev.classList.remove('oculto');
-      }
-    }
-
-    campoCodigo.addEventListener('input', verificarCodigo);
     campoCodigo.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        verificarCodigo();
+        const valor = campoCodigo.value.trim().toUpperCase();
+        if (valor === 'THE FIRST TIME') {
+          telaFase1.classList.add('oculto');
+          telaDev.classList.remove('oculto');
+        }
       }
     });
   </script>
