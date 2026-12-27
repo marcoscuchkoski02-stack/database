@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Do Not Believe His Lies - Discord Version</title>
+  <title>Do Not Believe His Lies</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
-    <p class="subtitulo-dnbhl">Discord Version</p>
+  <!-- TELA 1: PÁGINA INICIAL -->
+  <main id="tela-inicial" class="container">
+    <img src="titulo.png" alt="Do Not Believe His Lies" class="logo-titulo">
+    
+    <div class="links-topo">
+      <a href="https://discord.gg/ggPJXnTK62" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
+      <button id="btn-jogar-web" class="subtitulo-dnbhl btn-link">Jogar pela web (demo)</button>
+    </div>
 
     <div class="bloco-contador">
       <p class="texto-superior">ESTE QUEBRA-CABEÇA FOI RESOLVIDO</p>
@@ -26,5 +31,61 @@
       </p>
     </div>
   </main>
+
+  <!-- TELA 2: ENTER CODE (FASE 1) -->
+  <section id="tela-fase1" class="tela-jogo oculto">
+    <div class="area-central">
+      <button id="btn-enter-code" class="botao-enter-code">Enter Code</button>
+      
+      <div id="caixa-input" class="caixa-input oculto">
+        <input type="text" id="campo-codigo" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 3: PRÓXIMA FASE -->
+  <section id="tela-dev" class="tela-jogo oculto">
+    <p class="texto-dev">EM DESENVOLVIMENTO</p>
+  </section>
+
+  <script>
+    const telaInicial = document.getElementById('tela-inicial');
+    const telaFase1 = document.getElementById('tela-fase1');
+    const telaDev = document.getElementById('tela-dev');
+
+    const btnJogarWeb = document.getElementById('btn-jogar-web');
+    const btnEnterCode = document.getElementById('btn-enter-code');
+    const caixaInput = document.getElementById('caixa-input');
+    const campoCodigo = document.getElementById('campo-codigo');
+
+    // Abre a tela do jogo (Fase 1)
+    btnJogarWeb.addEventListener('click', () => {
+      telaInicial.classList.add('oculto');
+      telaFase1.classList.remove('oculto');
+    });
+
+    // Ao clicar em "Enter Code", mostra a barra branca e foca nela
+    btnEnterCode.addEventListener('click', () => {
+      btnEnterCode.classList.add('oculto');
+      caixaInput.classList.remove('oculto');
+      campoCodigo.focus();
+    });
+
+    // Verifica o código enquanto digita ou ao pressionar Enter
+    function verificarCodigo() {
+      const valor = campoCodigo.value.trim().toUpperCase();
+      if (valor === 'THE FIRST TIME') {
+        telaFase1.classList.add('oculto');
+        telaDev.classList.remove('oculto');
+      }
+    }
+
+    campoCodigo.addEventListener('input', verificarCodigo);
+    campoCodigo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        verificarCodigo();
+      }
+    });
+  </script>
 </body>
 </html>
