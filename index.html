@@ -12,7 +12,7 @@
 <body>
   <!-- TELA 1: PÁGINA INICIAL -->
   <main id="tela-inicial" class="container">
-    <img src="titulo.png" alt="Do Not Believe His Lies" class="logo-titulo">
+    <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
     
     <div class="links-topo">
       <a href="https://discord.gg/ggPJXnTK62" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
@@ -27,7 +27,7 @@
       
       <p class="texto-participantes">
         NÚMERO DE PARTICIPANTES:<br>
-        5 (desde 23 de dezembro de 2026).
+        0 (desde 23 de dezembro de 2026).
       </p>
     </div>
   </main>
@@ -58,20 +58,17 @@
     const caixaInput = document.getElementById('caixa-input');
     const campoCodigo = document.getElementById('campo-codigo');
 
-    // Abre a tela do jogo (Fase 1)
     btnJogarWeb.addEventListener('click', () => {
       telaInicial.classList.add('oculto');
       telaFase1.classList.remove('oculto');
     });
 
-    // Ao clicar em "Enter Code", mostra a barra branca e foca nela
     btnEnterCode.addEventListener('click', () => {
       btnEnterCode.classList.add('oculto');
       caixaInput.classList.remove('oculto');
       campoCodigo.focus();
     });
 
-    // Verifica o código enquanto digita ou ao pressionar Enter
     function verificarCodigo() {
       const valor = campoCodigo.value.trim().toUpperCase();
       if (valor === 'THE FIRST TIME') {
