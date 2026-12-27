@@ -26,12 +26,15 @@ body {
   max-width: 850px;
 }
 
-.logo-titulo {
-  display: block;
-  margin: 0 auto 0.45rem auto;
-  max-width: 580px;
-  width: 92%;
-  height: auto;
+.titulo-dnbhl {
+  font-family: 'Jost', 'Century Gothic', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.3rem);
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin-bottom: 0.55rem;
+  -webkit-font-smoothing: antialiased;
 }
 
 .links-topo {
