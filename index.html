@@ -74,7 +74,7 @@
         Give up now!
       </div>
       <div class="dialogo-rodape">
-        <button id="btn-ok-erro" class="dialogo-btn-ok">OK</button>
+        <button type="button" id="btn-ok-erro" class="dialogo-btn-ok">OK</button>
       </div>
     </div>
   </div>
@@ -91,19 +91,19 @@
 
     function mostrarErro(inputElement) {
       campoAtivo = inputElement;
+      campoAtivo.blur();
       overlayErro.classList.remove('oculto');
-      btnOkErro.focus();
     }
 
-    function fecharErro() {
+    // Fecha exclusivamente ao clicar no botão OK
+    btnOkErro.addEventListener('click', (e) => {
+      if (e.detail === 0) return; // Ignora acionamento via teclado (Enter/Espaço)
       overlayErro.classList.add('oculto');
       if (campoAtivo) {
         campoAtivo.value = '';
         campoAtivo.focus();
       }
-    }
-
-    btnOkErro.addEventListener('click', fecharErro);
+    });
 
     // Iniciar Demo -> Fase 1
     document.getElementById('btn-jogar-web').addEventListener('click', () => {
@@ -123,7 +123,7 @@
     });
 
     campoCodigo1.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
         const valor = campoCodigo1.value.trim().toUpperCase();
         if (valor === 'THE FIRST TIME') {
           telaFase1.classList.add('oculto');
@@ -153,7 +153,7 @@
     });
 
     campoCodigo2.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
         const valor = campoCodigo2.value.trim().toUpperCase();
         if (valor === 'I SAW HIM THERE') {
           telaFase2.classList.add('oculto');
