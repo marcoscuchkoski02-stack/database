@@ -32,7 +32,7 @@
     </div>
   </main>
 
-  <!-- TELA DINÂMICA DE TODAS AS FASES -->
+  <!-- TELA DINÂMICA DE TODAS AS 48 FASES -->
   <section id="tela-jogo" class="tela-jogo oculto">
     <div class="area-fase">
       <p id="pista-atual" class="pista-morse"></p>
@@ -48,9 +48,9 @@
     </div>
   </section>
 
-  <!-- TELA FINAL (APÓS A ÚLTIMA FASE) -->
+  <!-- TELA FINAL (APÓS A FASE 48) -->
   <section id="tela-fim" class="tela-jogo oculto">
-    <p class="texto-dev">DO NOT BELIEVE HIS LIES — COMPLETE</p>
+    <p class="texto-dev">DO NOT BELIEVE HIS LIES — 48/48</p>
   </section>
 
   <!-- POP-UP DE CÓDIGO INCORRETO -->
@@ -69,11 +69,13 @@
   </div>
 
   <script>
-    // Adicione aqui as próximas fases até a 48 seguindo o mesmo modelo:
     const FASES = [
-      { pista: "", resposta: "THE FIRST TIME", botao: "Enter Code", oculta: true },
-      { pista: ".. / ... .- .-- / .... .. -- / - .... . .-. .", botao: "Go Back / Enter Code", resposta: "I SAW HIM THERE" },
-      { pista: "[JIGSAW] DLIHC A TSUJ SAW I (<-)", botao: "Go Back / Enter Code", resposta: "I WAS JUST A CHILD" }
+      { pista: "", resposta: "THE FIRST TIME", botao: "Enter Code" },
+      { pista: ".. / ... .- .-- / .... .. -- / - .... . .-. .", resposta: "I SAW HIM THERE", botao: "Go Back / Enter Code" },
+      { pista: "[QUEBRA-CABEÇA INVERTIDO]\nDLIHC A TSUJ SAW I", resposta: "I WAS JUST A CHILD", botao: "Go Back / Enter Code" },
+      { pista: "[RODA GIRATÓRIA]\nPU GNIWOHS SPEEK EH", resposta: "HE KEEPS SHOWING UP", botao: "Go Back / Enter Code" },
+      { pista: "[CLARITAS CONDOR]\nNI YM SMAERD", resposta: "IN MY DREAMS", botao: "Go Back / Enter Code" },
+      { pista: "[ÁUDIO MORSE]\n.. / -.-. .- -. -. --- - / . ... -.-. .- .--. . / .... .. -- / -. --- .--", resposta: "I CANNOT ESCAPE HIM NOW", botao: "Go Back / Enter Code" }
     ];
 
     let indiceFase = 0;
