@@ -10,36 +10,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- TELA 1: PÁGINA INICIAL -->
   <main id="tela-inicial" class="container">
     <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
-    
     <div class="links-topo">
       <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
       <button id="btn-jogar-web" class="subtitulo-dnbhl btn-link">Jogar pela web (demo)</button>
     </div>
-
     <div class="bloco-contador">
       <p class="texto-superior">ESTE QUEBRA-CABEÇA FOI RESOLVIDO</p>
       <div class="numero-gigante">0</div>
       <p class="texto-vezes">VEZES</p>
       <p class="texto-pequeno">(atualizado em 23 de dezembro de 2026).</p>
-      
-      <p class="texto-participantes">
-        NÚMERO DE PARTICIPANTES:<br>
-        0 (desde 23 de dezembro de 2026).
-      </p>
+      <p class="texto-participantes">NÚMERO DE PARTICIPANTES:<br>0 (desde 23 de dezembro de 2026).</p>
     </div>
   </main>
 
-  <!-- TELA DINÂMICA DE TODAS AS 48 FASES -->
   <section id="tela-jogo" class="tela-jogo oculto">
     <div class="area-fase">
       <p id="pista-atual" class="pista-morse"></p>
-
       <div class="area-acao">
         <button id="btn-abrir-input" class="botao-enter-code">Enter Code</button>
-        
         <div id="caixa-input" class="caixa-input oculto">
           <input type="text" id="campo-codigo" autocomplete="off" spellcheck="false">
           <button id="btn-voltar" class="link-voltar oculto">Go Back</button>
@@ -48,20 +38,15 @@
     </div>
   </section>
 
-  <!-- TELA FINAL (APÓS A FASE 48) -->
   <section id="tela-fim" class="tela-jogo oculto">
-    <p class="texto-dev">DO NOT BELIEVE HIS LIES — 48/48</p>
+    <p class="texto-dev">DO NOT BELIEVE HIS LIES — COMPLETE</p>
   </section>
 
-  <!-- POP-UP DE CÓDIGO INCORRETO -->
   <div id="overlay-erro" class="overlay-erro oculto">
     <div class="dialogo-holo" role="alertdialog" aria-labelledby="erro-titulo" aria-describedby="erro-mensagem">
       <div id="erro-titulo" class="dialogo-titulo">Incorrect Code</div>
       <div class="dialogo-divisor"></div>
-      <div id="erro-mensagem" class="dialogo-corpo">
-        The Code You Entered Is Incorrect.<br>
-        Give up now!
-      </div>
+      <div id="erro-mensagem" class="dialogo-corpo">The Code You Entered Is Incorrect.<br>Give up now!</div>
       <div class="dialogo-rodape">
         <button type="button" id="btn-ok-erro" class="dialogo-btn-ok">OK</button>
       </div>
@@ -72,80 +57,68 @@
     const FASES = [
       { pista: "", resposta: "THE FIRST TIME", botao: "Enter Code" },
       { pista: ".. / ... .- .-- / .... .. -- / - .... . .-. .", resposta: "I SAW HIM THERE", botao: "Go Back / Enter Code" },
-      { pista: "[QUEBRA-CABEÇA INVERTIDO]\nDLIHC A TSUJ SAW I", resposta: "I WAS JUST A CHILD", botao: "Go Back / Enter Code" },
-      { pista: "[RODA GIRATÓRIA]\nPU GNIWOHS SPEEK EH", resposta: "HE KEEPS SHOWING UP", botao: "Go Back / Enter Code" },
-      { pista: "[CLARITAS CONDOR]\nNI YM SMAERD", resposta: "IN MY DREAMS", botao: "Go Back / Enter Code" },
-      { pista: "[ÁUDIO MORSE]\n.. / -.-. .- -. -. --- - / . ... -.-. .- .--. . / .... .. -- / -. --- .--", resposta: "I CANNOT ESCAPE HIM NOW", botao: "Go Back / Enter Code" }
+      { pista: "[JIGSAW]\nDLIHC A TSUJ SAW I", resposta: "I WAS JUST A CHILD", botao: "Go Back / Enter Code" }
     ];
 
-    let indiceFase = 0;
-
+    let idx = 0;
     const telaInicial = document.getElementById('tela-inicial');
     const telaJogo = document.getElementById('tela-jogo');
     const telaFim = document.getElementById('tela-fim');
     const pistaAtual = document.getElementById('pista-atual');
-    const btnAbrirInput = document.getElementById('btn-abrir-input');
+    const btnAbrir = document.getElementById('btn-abrir-input');
     const caixaInput = document.getElementById('caixa-input');
-    const campoCodigo = document.getElementById('campo-codigo');
+    const campo = document.getElementById('campo-codigo');
     const btnVoltar = document.getElementById('btn-voltar');
     const overlayErro = document.getElementById('overlay-erro');
-    const btnOkErro = document.getElementById('btn-ok-erro');
 
-    function carregarFase(idx) {
-      if (idx >= FASES.length) {
+    function carregar(n) {
+      if (n >= FASES.length) {
         telaJogo.classList.add('oculto');
         telaFim.classList.remove('oculto');
         return;
       }
-
-      const fase = FASES[idx];
-      pistaAtual.textContent = fase.pista;
-      pistaAtual.style.display = fase.pista ? 'block' : 'none';
-      btnAbrirInput.textContent = fase.botao;
-      btnAbrirInput.classList.remove('oculto');
+      const f = FASES[n];
+      pistaAtual.textContent = f.pista;
+      pistaAtual.style.display = f.pista ? 'block' : 'none';
+      btnAbrir.textContent = f.botao;
+      btnAbrir.classList.remove('oculto');
       caixaInput.classList.add('oculto');
-      campoCodigo.value = '';
-
-      if (idx > 0) {
-        btnVoltar.classList.remove('oculto');
-      } else {
-        btnVoltar.classList.add('oculto');
-      }
+      campo.value = '';
+      btnVoltar.classList.toggle('oculto', n === 0);
     }
 
     document.getElementById('btn-jogar-web').addEventListener('click', () => {
       telaInicial.classList.add('oculto');
       telaJogo.classList.remove('oculto');
-      carregarFase(0);
+      carregar(0);
     });
 
-    btnAbrirInput.addEventListener('click', () => {
-      btnAbrirInput.classList.add('oculto');
+    btnAbrir.addEventListener('click', () => {
+      btnAbrir.classList.add('oculto');
       caixaInput.classList.remove('oculto');
-      campoCodigo.focus();
+      campo.focus();
     });
 
     btnVoltar.addEventListener('click', () => {
       caixaInput.classList.add('oculto');
-      btnAbrirInput.classList.remove('oculto');
-      campoCodigo.value = '';
+      btnAbrir.classList.remove('oculto');
+      campo.value = '';
     });
 
-    btnOkErro.addEventListener('click', (e) => {
+    document.getElementById('btn-ok-erro').addEventListener('click', (e) => {
       if (e.detail === 0) return;
       overlayErro.classList.add('oculto');
-      campoCodigo.value = '';
-      campoCodigo.focus();
+      campo.value = '';
+      campo.focus();
     });
 
-    campoCodigo.addEventListener('keydown', (e) => {
+    campo.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
-        const digitado = campoCodigo.value.trim().toUpperCase();
-        if (digitado === FASES[indiceFase].resposta) {
-          indiceFase++;
-          carregarFase(indiceFase);
+        if (campo.value.trim().toUpperCase() === FASES[idx].resposta) {
+          idx++;
+          carregar(idx);
         } else {
-          campoCodigo.blur();
+          campo.blur();
           overlayErro.classList.remove('oculto');
         }
       }
