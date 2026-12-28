@@ -15,7 +15,7 @@
     <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
     
     <div class="links-topo">
-      <a href="https://discord.gg/ggPJXnTK62" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
       <button id="btn-jogar-web" class="subtitulo-dnbhl btn-link">Jogar pela web (demo)</button>
     </div>
 
@@ -32,39 +32,28 @@
     </div>
   </main>
 
-  <!-- TELA 2: FASE 1 (ENTER CODE) -->
-  <section id="tela-fase1" class="tela-jogo oculto">
-    <div class="area-central">
-      <button id="btn-enter-1" class="botao-enter-code">Enter Code</button>
-      
-      <div id="caixa-input-1" class="caixa-input oculto">
-        <input type="text" id="campo-codigo-1" autocomplete="off" spellcheck="false">
-      </div>
-    </div>
-  </section>
-
-  <!-- TELA 3: FASE 2 (MORSE - I SAW HIM THERE) -->
-  <section id="tela-fase2" class="tela-jogo oculto">
+  <!-- TELA DINÂMICA DE TODAS AS FASES -->
+  <section id="tela-jogo" class="tela-jogo oculto">
     <div class="area-fase">
-      <p class="pista-morse">.. / ... .- .-- / .... .. -- / - .... . .-. .</p>
+      <p id="pista-atual" class="pista-morse"></p>
 
       <div class="area-acao">
-        <button id="btn-enter-2" class="botao-enter-code">Go Back / Enter Code</button>
+        <button id="btn-abrir-input" class="botao-enter-code">Enter Code</button>
         
-        <div id="caixa-input-2" class="caixa-input oculto">
-          <input type="text" id="campo-codigo-2" autocomplete="off" spellcheck="false">
-          <button id="btn-voltar-2" class="link-voltar">Go Back</button>
+        <div id="caixa-input" class="caixa-input oculto">
+          <input type="text" id="campo-codigo" autocomplete="off" spellcheck="false">
+          <button id="btn-voltar" class="link-voltar oculto">Go Back</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TELA 4: PRÓXIMA FASE (EM DESENVOLVIMENTO) -->
-  <section id="tela-dev" class="tela-jogo oculto">
-    <p class="texto-dev">EM DESENVOLVIMENTO</p>
+  <!-- TELA FINAL (APÓS A ÚLTIMA FASE) -->
+  <section id="tela-fim" class="tela-jogo oculto">
+    <p class="texto-dev">DO NOT BELIEVE HIS LIES — COMPLETE</p>
   </section>
 
-  <!-- POP-UP DE CÓDIGO INCORRETO (ESTILO ANDROID CLÁSSICO) -->
+  <!-- POP-UP DE CÓDIGO INCORRETO -->
   <div id="overlay-erro" class="overlay-erro oculto">
     <div class="dialogo-holo" role="alertdialog" aria-labelledby="erro-titulo" aria-describedby="erro-mensagem">
       <div id="erro-titulo" class="dialogo-titulo">Incorrect Code</div>
@@ -80,86 +69,82 @@
   </div>
 
   <script>
-    const telaInicial = document.getElementById('tela-inicial');
-    const telaFase1 = document.getElementById('tela-fase1');
-    const telaFase2 = document.getElementById('tela-fase2');
-    const telaDev = document.getElementById('tela-dev');
+    // Adicione aqui as próximas fases até a 48 seguindo o mesmo modelo:
+    const FASES = [
+      { pista: "", resposta: "THE FIRST TIME", botao: "Enter Code", oculta: true },
+      { pista: ".. / ... .- .-- / .... .. -- / - .... . .-. .", botao: "Go Back / Enter Code", resposta: "I SAW HIM THERE" },
+      { pista: "[JIGSAW] DLIHC A TSUJ SAW I (<-)", botao: "Go Back / Enter Code", resposta: "I WAS JUST A CHILD" }
+    ];
 
+    let indiceFase = 0;
+
+    const telaInicial = document.getElementById('tela-inicial');
+    const telaJogo = document.getElementById('tela-jogo');
+    const telaFim = document.getElementById('tela-fim');
+    const pistaAtual = document.getElementById('pista-atual');
+    const btnAbrirInput = document.getElementById('btn-abrir-input');
+    const caixaInput = document.getElementById('caixa-input');
+    const campoCodigo = document.getElementById('campo-codigo');
+    const btnVoltar = document.getElementById('btn-voltar');
     const overlayErro = document.getElementById('overlay-erro');
     const btnOkErro = document.getElementById('btn-ok-erro');
-    let campoAtivo = null;
 
-    function mostrarErro(inputElement) {
-      campoAtivo = inputElement;
-      campoAtivo.blur();
-      overlayErro.classList.remove('oculto');
+    function carregarFase(idx) {
+      if (idx >= FASES.length) {
+        telaJogo.classList.add('oculto');
+        telaFim.classList.remove('oculto');
+        return;
+      }
+
+      const fase = FASES[idx];
+      pistaAtual.textContent = fase.pista;
+      pistaAtual.style.display = fase.pista ? 'block' : 'none';
+      btnAbrirInput.textContent = fase.botao;
+      btnAbrirInput.classList.remove('oculto');
+      caixaInput.classList.add('oculto');
+      campoCodigo.value = '';
+
+      if (idx > 0) {
+        btnVoltar.classList.remove('oculto');
+      } else {
+        btnVoltar.classList.add('oculto');
+      }
     }
 
-    // Fecha exclusivamente ao clicar no botão OK
-    btnOkErro.addEventListener('click', (e) => {
-      if (e.detail === 0) return; // Ignora acionamento via teclado (Enter/Espaço)
-      overlayErro.classList.add('oculto');
-      if (campoAtivo) {
-        campoAtivo.value = '';
-        campoAtivo.focus();
-      }
-    });
-
-    // Iniciar Demo -> Fase 1
     document.getElementById('btn-jogar-web').addEventListener('click', () => {
       telaInicial.classList.add('oculto');
-      telaFase1.classList.remove('oculto');
+      telaJogo.classList.remove('oculto');
+      carregarFase(0);
     });
 
-    // Lógica da Fase 1
-    const btnEnter1 = document.getElementById('btn-enter-1');
-    const caixaInput1 = document.getElementById('caixa-input-1');
-    const campoCodigo1 = document.getElementById('campo-codigo-1');
-
-    btnEnter1.addEventListener('click', () => {
-      btnEnter1.classList.add('oculto');
-      caixaInput1.classList.remove('oculto');
-      campoCodigo1.focus();
+    btnAbrirInput.addEventListener('click', () => {
+      btnAbrirInput.classList.add('oculto');
+      caixaInput.classList.remove('oculto');
+      campoCodigo.focus();
     });
 
-    campoCodigo1.addEventListener('keydown', (e) => {
+    btnVoltar.addEventListener('click', () => {
+      caixaInput.classList.add('oculto');
+      btnAbrirInput.classList.remove('oculto');
+      campoCodigo.value = '';
+    });
+
+    btnOkErro.addEventListener('click', (e) => {
+      if (e.detail === 0) return;
+      overlayErro.classList.add('oculto');
+      campoCodigo.value = '';
+      campoCodigo.focus();
+    });
+
+    campoCodigo.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
-        const valor = campoCodigo1.value.trim().toUpperCase();
-        if (valor === 'THE FIRST TIME') {
-          telaFase1.classList.add('oculto');
-          telaFase2.classList.remove('oculto');
+        const digitado = campoCodigo.value.trim().toUpperCase();
+        if (digitado === FASES[indiceFase].resposta) {
+          indiceFase++;
+          carregarFase(indiceFase);
         } else {
-          mostrarErro(campoCodigo1);
-        }
-      }
-    });
-
-    // Lógica da Fase 2
-    const btnEnter2 = document.getElementById('btn-enter-2');
-    const caixaInput2 = document.getElementById('caixa-input-2');
-    const campoCodigo2 = document.getElementById('campo-codigo-2');
-    const btnVoltar2 = document.getElementById('btn-voltar-2');
-
-    btnEnter2.addEventListener('click', () => {
-      btnEnter2.classList.add('oculto');
-      caixaInput2.classList.remove('oculto');
-      campoCodigo2.focus();
-    });
-
-    btnVoltar2.addEventListener('click', () => {
-      caixaInput2.classList.add('oculto');
-      btnEnter2.classList.remove('oculto');
-      campoCodigo2.value = '';
-    });
-
-    campoCodigo2.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
-        const valor = campoCodigo2.value.trim().toUpperCase();
-        if (valor === 'I SAW HIM THERE') {
-          telaFase2.classList.add('oculto');
-          telaDev.classList.remove('oculto');
-        } else {
-          mostrarErro(campoCodigo2);
+          campoCodigo.blur();
+          overlayErro.classList.remove('oculto');
         }
       }
     });
