@@ -1,5 +1,3 @@
-@import url('https://googleapis.com');
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,54 +16,30 @@ body {
   padding-right: 20px;
 }
 
-.oculto {
-  display: none !important;
-}
-
 .container {
   text-align: center;
   width: 100%;
-  max-width: 850px;
+  max-width: 800px;
 }
 
 .titulo-dnbhl {
-  font-family: 'Jost', 'Century Gothic', sans-serif;
-  font-size: clamp(2.4rem, 6vw, 4.3rem);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 400;
   color: #ffffff;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-  margin-bottom: 0.55rem;
-  -webkit-font-smoothing: antialiased;
-}
-
-.links-topo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
 }
 
 .subtitulo-dnbhl {
-  display: inline-block;
-  font-family: 'League Spartan', 'Century Gothic', sans-serif;
-  font-size: 1.05rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.15rem;
   font-weight: 300;
   color: #888888;
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: color 0.2s ease;
-}
-
-.subtitulo-dnbhl:hover {
-  color: #cccccc;
-}
-
-.btn-link {
-  background: none;
-  border: none;
-  cursor: pointer;
+  margin-bottom: 5.5rem;
 }
 
 .bloco-contador {
@@ -74,21 +48,21 @@ body {
 }
 
 .texto-superior {
-  font-size: 0.88rem;
-  letter-spacing: 0.01em;
-  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.1rem;
 }
 
 .numero-gigante {
   font-size: 3.1rem;
   font-weight: 400;
   line-height: 1;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .texto-vezes {
-  font-size: 0.88rem;
-  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
   margin-bottom: 0.25rem;
 }
 
@@ -102,175 +76,4 @@ body {
   font-size: 0.72rem;
   color: #dddddd;
   line-height: 1.45;
-}
-
-/* TELAS DO JOGO (FASES) */
-.tela-jogo {
-  position: fixed;
-  inset: 0;
-  background-color: #000000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.area-fase {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 780px;
-  text-align: center;
-}
-
-.pista-morse {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(1.1rem, 3.2vw, 1.65rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
-  margin-bottom: 16vh;
-  white-space: pre-wrap;
-  user-select: text;
-}
-
-.area-acao {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.botao-enter-code {
-  background-color: transparent;
-  color: #ffffff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1.35rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  padding: 0.65rem 1.85rem;
-  border: 1.5px solid #cccccc;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.botao-enter-code:hover {
-  border-color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.caixa-input {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 300px;
-}
-
-.caixa-input input {
-  width: 100%;
-  height: 36px;
-  background-color: #ffffff;
-  color: #000000;
-  border: none;
-  border-radius: 2px;
-  padding: 0 10px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem;
-  text-align: center;
-  outline: none;
-}
-
-.link-voltar {
-  margin-top: 0.75rem;
-  background: none;
-  border: none;
-  color: #777777;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.link-voltar:hover {
-  color: #cccccc;
-}
-
-.texto-dev {
-  font-family: 'Jost', 'Century Gothic', sans-serif;
-  font-size: 1.3rem;
-  font-weight: 300;
-  letter-spacing: 0.15em;
-  color: #ffffff;
-  text-align: center;
-}
-
-/* POP-UP DE ERRO (ANDROID HOLO LIGHT) */
-.overlay-erro {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.72);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
-  z-index: 1000;
-}
-
-.dialogo-holo {
-  background-color: #f3f3f3;
-  width: 100%;
-  max-width: 380px;
-  border-radius: 2px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
-  overflow: hidden;
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
-  text-align: left;
-}
-
-.dialogo-titulo {
-  color: #33b5e5;
-  font-size: 1.25rem;
-  font-weight: 400;
-  padding: 18px 18px 14px 18px;
-}
-
-.dialogo-divisor {
-  height: 2px;
-  background-color: #33b5e5;
-  width: 100%;
-}
-
-.dialogo-corpo {
-  color: #111111;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  padding: 16px 18px 20px 18px;
-}
-
-.dialogo-rodape {
-  border-top: 1px solid #d6d6d6;
-}
-
-.dialogo-btn-ok {
-  width: 100%;
-  background-color: transparent;
-  border: none;
-  color: #111111;
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 400;
-  padding: 14px 10px;
-  text-align: center;
-  cursor: pointer;
-  outline: none;
-}
-
-.dialogo-btn-ok:hover,
-.dialogo-btn-ok:active {
-  background-color: #e2e2e2;
 }
