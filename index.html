@@ -3,21 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Do Not Believe His Lies</title>
+  <title>Do Not Believe His Lies - Discord Version</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- TELA 1: PÁGINA INICIAL -->
-  <main id="tela-inicial" class="container">
+  <main class="container">
     <h1 class="titulo-dnbhl">Do Not Believe His Lies</h1>
-    
-    <div class="links-topo">
-      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="subtitulo-dnbhl">Discord Version</a>
-      <button id="btn-jogar-web" class="subtitulo-dnbhl btn-link">Jogar pela web (demo)</button>
-    </div>
+    <p class="subtitulo-dnbhl">Discord Version</p>
 
     <div class="bloco-contador">
       <p class="texto-superior">ESTE QUEBRA-CABEÇA FOI RESOLVIDO</p>
@@ -27,163 +22,9 @@
       
       <p class="texto-participantes">
         NÚMERO DE PARTICIPANTES:<br>
-        0 (desde 23 de dezembro de 2026).
+        5 (desde 23 de dezembro de 2026).
       </p>
     </div>
   </main>
-
-  <!-- TELA DINÂMICA DAS FASES -->
-  <section id="tela-jogo" class="tela-jogo oculto">
-    <div class="area-fase">
-      <p id="pista-atual" class="pista-morse"></p>
-
-      <div class="area-acao">
-        <button id="btn-abrir-input" class="botao-enter-code">Enter Code</button>
-        
-        <div id="caixa-input" class="caixa-input oculto">
-          <input type="text" id="campo-codigo" autocomplete="off" spellcheck="false">
-          <button id="btn-voltar" class="link-voltar oculto">Go Back</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TELA FINAL (APÓS A FASE 38) -->
-  <section id="tela-fim" class="tela-jogo oculto">
-    <p class="texto-dev">EM DESENVOLVIMENTO (38/48)</p>
-  </section>
-
-  <!-- POP-UP DE CÓDIGO INCORRETO -->
-  <div id="overlay-erro" class="overlay-erro oculto">
-    <div class="dialogo-holo" role="alertdialog" aria-labelledby="erro-titulo" aria-describedby="erro-mensagem">
-      <div id="erro-titulo" class="dialogo-titulo">Incorrect Code</div>
-      <div class="dialogo-divisor"></div>
-      <div id="erro-mensagem" class="dialogo-corpo">
-        The Code You Entered Is Incorrect.<br>
-        Give up now!
-      </div>
-      <div class="dialogo-rodape">
-        <button type="button" id="btn-ok-erro" class="dialogo-btn-ok">OK</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const FASES = [
-      ["", "THE FIRST TIME"],
-      [".. / ... .- .-- / .... .. -- / - .... . .-. .", "I SAW HIM THERE"],
-      ["[INVERTIDO]\nDLIHC A TSUJ SAW I", "I WAS JUST A CHILD"],
-      ["[RODA GIRATÓRIA]\nPU GNIWOHS SPEEK EH", "HE KEEPS SHOWING UP"],
-      ["[CONTRASTE OCULTO]\nNI YM SMAERD", "IN MY DREAMS"],
-      ["[ÁUDIO MORSE]\n.. / -.-. .- -. -. --- - / . ... -.-. .- .--. . / .... .. -- / -. --- .--", "I CANNOT ESCAPE HIM NOW"],
-      ["[ESPECTROGRAMA]\nTHGINKRAD EHT", "THE DARK KNIGHT"],
-      ["[BRAILLE]\n⠓⠑ / ⠊⠎ / ⠁⠇⠺⠁⠽⠎ / ⠺⠁⠞⠉⠓⠊⠝⠛", "HE IS ALWAYS WATCHING"],
-      ["[COORDENADAS]\n40°41'21\"N 74°02'40\"W", "STATUE OF LIBERTY"],
-      ["[CIFRA DE CÉSAR +3]\nWKH WUXWK LV KLGGHQ", "THE TRUTH IS HIDDEN"],
-      ["[BINÁRIO]\n01001100 01001001 01000101 01010011", "LIES"],
-      ["[HEXADECIMAL]\n44 4F 20 4E 4F 54 20 54 52 55 53 54 20 48 49 4D", "DO NOT TRUST HIM"],
-      ["[A1Z26]\n8-5 / 12-9-5-19 / 20-15 / 25-15-21", "HE LIES TO YOU"],
-      ["[TECLADO T9]\n44 33 0 9 2 66 8 7777 0 999 666 88", "HE WANTS YOU"],
-      ["[ESPELHO]\nƎMIꓕ OИ ƧI ƎЯƎHꓕ", "THERE IS NO TIME"],
-      ["[TABELA PERIÓDICA]\n53 92 7 75 53 8 68", "I UNREIOER"],
-      ["[MORSE REVERSO]\n. .-. . .... / ... .. / . ....", "HE IS HERE"],
-      ["[ANAGRAMA]\nEHT ODWSHA SWOFLOL", "THE SHADOW FOLLOWS"],
-      ["[ROT13]\nUR VF ORUVAQ LBH", "HE IS BEHIND YOU"],
-      ["[CÓDIGO Qwerty]\nIT IS TOO LATE", "IT IS TOO LATE"],
-      ["[BASE64]\nRE8gTk9UIExPT0sgQkFDSw==", "DO NOT LOOK BACK"],
-      ["[SEMÁFORO / DIREÇÕES]\nN - NE - E - SE - S - SW - W - NW", "TRAPPED IN A CIRCLE"],
-      ["[ROMANO]\nMMXV - IV - XII", "APRIL TWELFTH"],
-      ["[ASCII]\n78 79 32 69 83 67 65 80 69", "NO ESCAPE"],
-      ["[MORSE]\n.- .-.. .-.. / .- .-.. --- -. .", "ALL ALONE"],
-      ["[INVERTIDO]\nKCIUQ NUR", "RUN QUICK"],
-      ["[CIFRA ATBASH]\nSV RH XLMGILLORMT BLF", "HE IS CONTROLLING YOU"],
-      ["[BRAILLE]\n⠝⠕ / ⠕⠝⠑ / ⠉⠁⠝ / ⠓⠑⠁⠗ / ⠽⠕⠥", "NO ONE CAN HEAR YOU"],
-      ["[HEX RGB]\n#000000 #FFFFFF #808080", "BLACK WHITE GRAY"],
-      ["[A1Z26]\n23-1-11-5 / 21-16", "WAKE UP"],
-      ["[CÓDIGO DE BARRAS]\n978-0-14-044913-6", "CRIME AND PUNISHMENT"],
-      ["[BASE64]\nWU9VIEFSRSBOT1QgU0FGRQ==", "YOU ARE NOT SAFE"],
-      ["[MORSE]\n- .... . / . -. -.. / .. ... / -. . .- .-.", "THE END IS NEAR"],
-      ["[INVERTIDO]\nEM PLEH", "HELP ME"],
-      ["[ROT13]\nQBA'G ORYVRIR UVF YVRF", "DON'T BELIEVE HIS LIES"],
-      ["[BINÁRIO]\n01001000 01000101 01001100 01010000", "HELP"],
-      ["[CIFRA DE CÉSAR -1]\nIF JT DPNJOH", "HE IS COMING"],
-      ["[LATIM]\nPRIDIE KALENDAS IANVARIAS MMXV", "I HAVE SUFFERED ENOUGH"]
-    ];
-
-    let indiceFase = 0;
-
-    const telaInicial = document.getElementById('tela-inicial');
-    const telaJogo = document.getElementById('tela-jogo');
-    const telaFim = document.getElementById('tela-fim');
-    const pistaAtual = document.getElementById('pista-atual');
-    const btnAbrirInput = document.getElementById('btn-abrir-input');
-    const caixaInput = document.getElementById('caixa-input');
-    const campoCodigo = document.getElementById('campo-codigo');
-    const btnVoltar = document.getElementById('btn-voltar');
-    const overlayErro = document.getElementById('overlay-erro');
-    const btnOkErro = document.getElementById('btn-ok-erro');
-
-    function carregarFase(idx) {
-      if (idx >= FASES.length) {
-        telaJogo.classList.add('oculto');
-        telaFim.classList.remove('oculto');
-        return;
-      }
-
-      const [pista, resposta] = FASES[idx];
-      pistaAtual.textContent = pista;
-      pistaAtual.style.display = pista ? 'block' : 'none';
-      btnAbrirInput.textContent = idx === 0 ? 'Enter Code' : 'Go Back / Enter Code';
-      btnAbrirInput.classList.remove('oculto');
-      caixaInput.classList.add('oculto');
-      campoCodigo.value = '';
-
-      if (idx > 0) {
-        btnVoltar.classList.remove('oculto');
-      } else {
-        btnVoltar.classList.add('oculto');
-      }
-    }
-
-    document.getElementById('btn-jogar-web').addEventListener('click', () => {
-      telaInicial.classList.add('oculto');
-      telaJogo.classList.remove('oculto');
-      carregarFase(0);
-    });
-
-    btnAbrirInput.addEventListener('click', () => {
-      btnAbrirInput.classList.add('oculto');
-      caixaInput.classList.remove('oculto');
-      campoCodigo.focus();
-    });
-
-    btnVoltar.addEventListener('click', () => {
-      caixaInput.classList.add('oculto');
-      btnAbrirInput.classList.remove('oculto');
-      campoCodigo.value = '';
-    });
-
-    btnOkErro.addEventListener('click', (e) => {
-      if (e.detail === 0) return;
-      overlayErro.classList.add('oculto');
-      campoCodigo.value = '';
-      campoCodigo.focus();
-    });
-
-    campoCodigo.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && overlayErro.classList.contains('oculto')) {
-        const digitado = campoCodigo.value.trim().toUpperCase();
-        const respostaCorreta = FASES[indiceFase][1].toUpperCase();
-
-        if (digitado === respostaCorreta) {
-          indiceFase++;
-          carregarFase(indiceFase);
-        } else {
-          campoCodigo.blur();
-          overlayErro.classList.remove('oculto');
-        }
-      }
-    });
-  </script>
 </body>
 </html>
